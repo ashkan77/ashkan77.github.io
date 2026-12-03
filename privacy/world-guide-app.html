@@ -36,7 +36,7 @@
       <h1>World Guide Privacy Policy</h1>
       <p class="hero-text">World Guide: Offline AI Travel writes travel guides, audio tours, and day plans on your device with Apple Intelligence and saves them for offline use. It requires no account, shows no ads, and does not track you. The developer does not collect data from the app.</p>
       <dl class="policy-meta">
-        <div><dt>Last updated</dt><dd><time datetime="2026-11-22">November 22, 2026</time></dd></div>
+        <div><dt>Last updated</dt><dd><time datetime="2026-12-02">December 2, 2026</time></dd></div>
         <div><dt>Applies to</dt><dd>World Guide 2.0 and later</dd></div>
         <div><dt>Provider</dt><dd>Ashkan Zanjani</dd></div>
       </dl>
@@ -52,6 +52,7 @@
         <div class="policy-glance-item"><span>Guide generation</span><strong>On device with Apple Intelligence</strong></div>
         <div class="policy-glance-item"><span>Tracking and ads</span><strong>None</strong></div>
         <div class="policy-glance-item"><span>Purchases</span><strong>World Guide Pro, one-time, via Apple</strong></div>
+        <div class="policy-glance-item"><span>Sync</span><strong>Optional, through your own iCloud</strong></div>
       </div>
     </section>
 
@@ -59,10 +60,14 @@
       <span class="policy-toc-label">On this page</span>
       <a href="#summary">Summary</a>
       <a href="#on-device-guides-and-plans">On-device guides and plans</a>
-      <a href="#camera-and-lens">Camera and Lens</a>
+      <a href="#camera-and-lens">Camera, photos, and Lens</a>
       <a href="#location">Location</a>
+      <a href="#compass-motion-and-microphone">Compass, motion, and microphone</a>
+      <a href="#apple-watch">Apple Watch</a>
       <a href="#maps-and-online-content">Maps and online content</a>
+      <a href="#icloud-and-planning-together">iCloud and planning together</a>
       <a href="#siri-widgets-and-live-activities">Siri, widgets, and Live Activities</a>
+      <a href="#app-clip">App Clip</a>
       <a href="#saved-content-on-your-device">Saved content on your device</a>
       <a href="#purchases">Purchases</a>
       <a href="#diagnostics-and-analytics">Diagnostics and analytics</a>
@@ -78,31 +83,47 @@
     <section class="section-shell detail-grid reveal-section" aria-label="Policy details">
       <article class="detail-panel" id="summary">
         <h2>Summary</h2>
-        <p>World Guide is built so that your travel interests, generated guides, camera images, and location stay on your device. The app has no developer-operated server, account system, advertising, or analytics SDK, which matches its App Store privacy label: <strong>Data Not Collected</strong>.</p><p>Earlier versions of this policy described optional name and email collection. World Guide 2.0 does not ask for or collect contact information.</p>
+        <p>World Guide is built so that your travel interests, generated guides, camera images, photos, and location stay on your devices and, if you use iCloud, in your own private iCloud account. The app has no developer-operated server, account system, advertising, or analytics SDK, which matches its App Store privacy label: <strong>Data Not Collected</strong>. Some features ask Apple services or public sources for content, as described below; none of these requests reaches the developer.</p><p>Earlier versions of this policy described optional name and email collection. World Guide 2.0 and later do not ask for or collect contact information.</p>
       </article>
       <article class="detail-panel" id="on-device-guides-and-plans">
         <h2>On-device guides and plans</h2>
-        <p>Written guides, audio-tour narration, day plans, and Lens descriptions are generated on your iPhone or iPad with Apple Intelligence. Your requests and the generated results are saved on the device and are not sent to the developer. Apple Intelligence is provided by Apple under Apple's terms and privacy practices.</p>
+        <p>Written guides, audio-tour narration, day plans, answers, phrasebooks, and Lens descriptions are generated on your iPhone or iPad with Apple Intelligence (Apple's on-device Foundation Models). Your requests and the generated results are saved on the device and are not sent to the developer or to any server. World Guide does not use Private Cloud Compute or other cloud AI models. Apple Intelligence is provided by Apple under Apple's terms and privacy practices.</p><p><strong>Plan from anywhere:</strong> screenshots and notes you give the trip planner are read on your device. If you paste a link, World Guide opens that page only to read its text, and only when online features are on; that website sees an ordinary visit from your device. A link, note, or picture you share to World Guide from another app's share menu waits on your device until World Guide opens and reads it, and is then deleted.</p>
       </article>
       <article class="detail-panel" id="camera-and-lens">
-        <h2>Camera and Lens</h2>
-        <p>Lens uses the camera only while it is open, including when you start it from Visual Intelligence, to recognize a landmark on the device. Images are not uploaded to the developer. You can allow or deny camera access in the system prompt and later in Settings &gt; World Guide.</p>
+        <h2>Camera, photos, and Lens</h2>
+        <p>Lens and the translator use the camera only while they are open, including when you start Lens from Visual Intelligence, to recognize a landmark or read a sign on the device with Apple's Vision framework. Images are not uploaded.</p><p>If you allow photo access, World Guide shows your own photos taken at a place by reading the location saved in each photo. If you ask it to find past trips in your photos, it reads where and when your photos were taken, on your device, to match them with cities and places in its catalog; only the trips you pick are added to your Travel Passport. Nothing is copied, changed, or uploaded. You can change camera and photo access at any time in Settings &gt; World Guide.</p>
       </article>
       <article class="detail-panel" id="location">
         <h2>Location</h2>
-        <p>Location access is optional. If you allow it while using the app, World Guide uses your location on the device to start audio-tour stops as you arrive and to show nearby travel information. Your location is not sent to the developer or used for advertising. You can change access at any time in Settings &gt; World Guide &gt; Location.</p>
+        <p>Location access is optional. If you allow it, World Guide uses your location on the device to show nearby places, to help Lens recognize landmarks, to start audio-tour stops as you arrive, and in Look &amp; Listen. World Guide never stores your location and never sends it to the developer or uses it for advertising.</p><p><strong>Walking a trip day</strong> and the <strong>Accessible walk</strong> follow your location while they are open, also in the background and with the screen locked: Walking a trip day shows the way and distance to the next stop on the screen and the Lock Screen; the Accessible walk speaks the places you pass and the way to the next stop from their direction. Each stops when you end it.</p><p><strong>Travel alerts</strong> (only if you turn them on in Settings): alerts near saved places use your location with "Always" permission, only to check on your device whether you are within 200 m of up to 20 places you saved; nothing is sent anywhere. The morning summary is a notification scheduled on your device from your trip's dates.</p><p>When you open <strong>Around you</strong> while online, your location is sent to Apple Maps to find places near you (see Maps and online content). You can change location access at any time in Settings &gt; World Guide &gt; Location.</p>
+      </article>
+      <article class="detail-panel" id="compass-motion-and-microphone">
+        <h2>Compass, motion, and microphone</h2>
+        <p>Look &amp; Listen and the Accessible walk read your device's compass and, if you allow motion access, the head movement of your AirPods, to know which way you are facing. These readings stay on your device and are not stored.</p><p>The translator translates text you type, speech, and photos of signs on your device with Apple's Translation, Speech, and Vision frameworks. The microphone is used only while a microphone button is on; nothing is recorded, stored, or uploaded. Language and speech models are a one-time download from Apple, which iOS asks you to approve.</p>
+      </article>
+      <article class="detail-panel" id="apple-watch">
+        <h2>Apple Watch</h2>
+        <p>The watch app uses your watch's location and compass, only while it is open, to point you to the next stop of your audio tour or trip and to landmarks nearby. It asks your iPhone which landmarks are near over the direct connection between the two devices.</p><p>Your iPhone also sends the watch the days of your current trip (up to seven), with short summaries of the stops written on your iPhone, so the trip works without your iPhone nearby. These, the stops of the tour playing on your iPhone, and how far you have got are kept on the watch; nothing is sent anywhere else. A widget in the Smart Stack can show a stop of your trip when you are within 150 m of it: watchOS decides this on the watch, and World Guide is not told your location.</p>
       </article>
       <article class="detail-panel" id="maps-and-online-content">
         <h2>Maps and online content</h2>
-        <p>Map imagery and other content that has not been saved yet is downloaded the first time you open it. These requests go to Apple Maps or the relevant content provider, which may receive technical information such as your IP address, device type, and the area requested, under their own terms and privacy practices. Saved content then opens offline.</p>
+        <p>Content that has not been saved yet is downloaded the first time you open it, and saved content then opens offline. These requests go to the provider below, which may receive technical information such as your IP address and device type under its own terms and privacy practices. None of them carries personal data from the app.</p><ul><li><strong>Apple Maps imagery:</strong> Look Around and satellite views of places in the catalog. The request contains the place's coordinates, not your location.</li><li><strong>Apple Maps places and routes:</strong> details of catalog places (such as opening hours, using the place's name and coordinates), walking and transit times between the stops of your trip plans (using the stops' coordinates), and, when you open Around you, everyday places near your current location.</li><li><strong>Wikivoyage:</strong> city travel guides, requested by the article's title, from the Wikimedia Foundation.</li><li><strong>Wikimedia Commons:</strong> cover photos of places, cities, and countries, requested by a file name chosen in advance; the author and license appear on the cover. You can turn these photos off in Settings.</li><li><strong>Nager.Date (date.nager.at):</strong> public holidays for a trip in a year that doesn't come with the app; the request carries only the country and the year.</li><li><strong>European Central Bank:</strong> public daily exchange rates, downloaded at most twice a day, to convert trip expenses.</li></ul><p><strong>Offline mode</strong> in World Guide's settings stops all online requests. Downloaded cities and everything written on your device keep working.</p>
+      </article>
+      <article class="detail-panel" id="icloud-and-planning-together">
+        <h2>iCloud and planning together</h2>
+        <p>If you are signed in to iCloud, your saved places, Travel Passport, trips, journal, expenses, bookings, packing lists, and guides written on your device sync through your private iCloud database with Apple's CloudKit, so they are on all your devices and come back on a new one. Apple stores this data under the Apple Privacy Policy; the developer cannot access it. You can turn it off in the Settings app under your name &gt; iCloud.</p><p>When you <strong>plan a trip together</strong>, the shared trip is stored in iCloud: in your account and in the account of each person you invite, and only they can see and change it. Your packing list, expenses, bookings, and journal are not shared. Names you enter for who paid an expense and who shares it are kept with the expense; a trip's list of people stays on the device. You can stop sharing, or leave a trip shared with you, at any time.</p>
       </article>
       <article class="detail-panel" id="siri-widgets-and-live-activities">
         <h2>Siri, widgets, and Live Activities</h2>
-        <p>Siri requests, the City of the Day and Passport widgets, and audio-tour Live Activities on the Lock Screen and in the Dynamic Island are handled by Apple system features according to your Apple settings. World Guide supplies only the travel content needed to display them.</p>
+        <p>Siri and Shortcuts requests, Spotlight, the next stop of your trip, the City of the Day and Passport widgets, Control Center controls, and audio-tour and trip-day Live Activities on the Lock Screen and in the Dynamic Island are handled by Apple system features according to your Apple settings. World Guide supplies only the travel content needed to display them. Widgets read a small summary that the app writes to a container shared only between World Guide and its widgets, on your device.</p>
+      </article>
+      <article class="detail-panel" id="app-clip">
+        <h2>App Clip</h2>
+        <p>A World Guide code at a landmark, or a World Guide link someone sends you, can open a place's guide as an App Clip without installing the app. The App Clip shows the facts, map, and nearby places that come with it and requests the place's photo from Wikimedia Commons as described above. It does not ask for your location, keeps nothing, and sends nothing to the developer. iOS removes App Clips you stop using.</p>
       </article>
       <article class="detail-panel" id="saved-content-on-your-device">
         <h2>Saved content on your device</h2>
-        <p>Saved guides, offline map imagery, day plans, Passport stamps, favorite places, phrasebooks, reading progress, language, and preferences are stored on the device so the app works offline and remembers your choices.</p>
+        <p>Saved guides, offline map imagery, downloaded cities, day plans, Passport stamps, favorite places, journal entries, expenses, bookings, packing lists, phrasebooks, reading progress, language, and preferences are stored on the device so the app works offline and remembers your choices. Booking confirmations and menus you scan are read on the device. Adding a trip to your calendar asks only for permission to add events, and adding a booking opens Apple's own event editor; either way, World Guide cannot read your calendars.</p>
       </article>
       <article class="detail-panel" id="purchases">
         <h2>Purchases</h2>
@@ -118,11 +139,11 @@
       </article>
       <article class="detail-panel" id="retention-and-deletion">
         <h2>Retention and deletion</h2>
-        <p>Information saved by World Guide stays on your device until you remove it in the app or delete the app, which removes its local data. The developer holds no copy of your travel content, so there is nothing to delete on a developer server. Support emails are deleted on request.</p>
+        <p>Information saved by World Guide stays on your device until you remove it in the app or delete the app, which removes its local data. If you use iCloud, a copy stays in your private iCloud database until you delete it: deleting an item in World Guide while signed in to iCloud also deletes it there, and you can manage your iCloud storage in the Settings app under your name &gt; iCloud. The developer holds no copy of your travel content, so there is nothing to delete on a developer server. Support emails are deleted on request.</p>
       </article>
       <article class="detail-panel" id="your-privacy-rights">
         <h2>Your privacy rights</h2>
-        <p>Depending on where you live, laws such as the EU and UK General Data Protection Regulation (GDPR), Türkiye's Personal Data Protection Law No. 6698 (KVKK), and US state privacy laws may give you the right to know what personal data is processed, to access or receive a copy of it, to correct or delete it, to restrict or object to its processing, and to complain to a data-protection authority.</p><p>World Guide does not send your app data to the developer, so most of it stays on your devices under your direct control. For information you have sent by email, write to <a href="mailto:azanjani@me.com?subject=World%20Guide%20Privacy%20Request">azanjani@me.com</a> from the same address so the request can be verified. Requests are answered within 30 days. Personal information is never sold or shared for cross-context behavioral advertising.</p>
+        <p>Depending on where you live, laws such as the EU and UK General Data Protection Regulation (GDPR), Türkiye's Personal Data Protection Law No. 6698 (KVKK), and US state privacy laws may give you the right to know what personal data is processed, to access or receive a copy of it, to correct or delete it, to restrict or object to its processing, and to complain to a data-protection authority.</p><p>World Guide does not send your app data to the developer, so it stays on your devices and in your own iCloud account, under your direct control. For information you have sent by email, write to <a href="mailto:azanjani@me.com?subject=World%20Guide%20Privacy%20Request">azanjani@me.com</a> from the same address so the request can be verified. Requests are answered within 30 days. Personal information is never sold or shared for cross-context behavioral advertising.</p>
       </article>
       <article class="detail-panel" id="security">
         <h2>Security</h2>
