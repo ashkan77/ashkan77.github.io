@@ -37,7 +37,7 @@
       <p class="hero-text">Code IDE Studio is a native code editor that works locally on your Mac. It has no account, no analytics, no tracking, and no automatic upload of your source code. The developer does not collect data through the app.</p>
       <p class="policy-note"><strong>In development.</strong> Code IDE Studio is not yet available on the App Store. This page describes the current build for Apple silicon Macs running macOS 26 or later.</p>
       <dl class="policy-meta">
-        <div><dt>Last updated</dt><dd><time datetime="2026-11-24">November 24, 2026</time></dd></div>
+        <div><dt>Last updated</dt><dd><time datetime="2026-12-27">December 27, 2026</time></dd></div>
         <div><dt>Applies to</dt><dd>Pre-release builds for macOS 26 or later</dd></div>
         <div><dt>Provider</dt><dd>Ashkan Zanjani</dd></div>
       </dl>
@@ -65,7 +65,11 @@
       <a href="#devices-camera-and-network">Devices, camera, and network</a>
       <a href="#git-remotes">Git remotes</a>
       <a href="#packages">Packages</a>
+      <a href="#vulnerability-check">Vulnerability check</a>
+      <a href="#new-versions-of-code-ide">New versions of Code IDE Studio</a>
+      <a href="#apple-intelligence">Apple Intelligence</a>
       <a href="#optional-system-features">Optional system features</a>
+      <a href="#crash-and-hang-reports">Crash and hang reports</a>
       <a href="#export-and-sharing">Export and sharing</a>
       <a href="#diagnostics-and-analytics">Diagnostics and analytics</a>
       <a href="#support-communication">Support communication</a>
@@ -92,7 +96,7 @@
       </article>
       <article class="detail-panel" id="your-code-and-external-tools">
         <h2>Your code and external tools</h2>
-        <p>Code IDE Studio includes a compiler or interpreter for each of its twenty programming languages, so running code works offline. Compilation and interpretation run locally when you choose Run, Debug, Check or Test. The runtimes may create local caches inside the sandbox. WASI Console passes the arguments, input and configured environment values to the guest program; the guest program can read and write files only in the workspace folder it runs in, and it has no network sockets. Other file targets run on macOS under App Sandbox, and you can also select external tools. Your programs and tools may read files or contact services within the permissions available to them, and their behavior is governed by that code, its configuration, and the tools' own privacy policies. Review code before running it.</p>
+        <p>Code IDE Studio includes a compiler or interpreter for each of its twenty programming languages, so running code works offline. Compilation and interpretation run locally when you choose Run, Debug, Check or Test. The runtimes may create local caches inside the sandbox. WASI Console passes the arguments, input and configured environment values to the guest program; the guest program can read and write files only in the workspace folder it runs in and in an empty home folder and temporary folder that Code IDE Studio creates for each run inside its own container and deletes when the run ends, and it has no network sockets. Other file targets run on macOS under App Sandbox, and you can also select external tools. Your programs and tools may read files or contact services within the permissions available to them, and their behavior is governed by that code, its configuration, and the tools' own privacy policies. Review code before running it.</p>
       </article>
       <article class="detail-panel" id="devices-camera-and-network">
         <h2>Devices, camera, and network</h2>
@@ -104,25 +108,44 @@
       </article>
       <article class="detail-panel" id="packages">
         <h2>Packages</h2>
-        <p>Product &gt; Packages… uses the network only while an operation you start is running: adding, updating or removing a package, or checking for updates. Package operations may contact the registry for that language and its download hosts:</p>
+        <p>Add Libraries (Product &gt; Packages…) uses the network when you search, when you choose a library, and while it adds, restores, updates, removes or checks packages. For most registries, your search words are sent as you type. It may contact the registry for that language and its download hosts:</p>
         <ul>
           <li>Python: pypi.org and files.pythonhosted.org</li>
           <li>JavaScript and TypeScript: registry.npmjs.org</li>
           <li>Ruby: rubygems.org and index.rubygems.org</li>
-          <li>Java and Kotlin: repo1.maven.org</li>
+          <li>Java and Kotlin: repo1.maven.org and search.maven.org</li>
           <li>R: cloud.r-project.org</li>
           <li>Dart: pub.dev and its storage hosts</li>
-          <li>PHP: repo.packagist.org and codeload.github.com</li>
+          <li>PHP: packagist.org, repo.packagist.org, codeload.github.com and any other download host a package names</li>
           <li>Perl: fastapi.metacpan.org and cpan.metacpan.org</li>
           <li>Lua: luarocks.org and the source host each package names, often codeload.github.com or github.com</li>
           <li>Julia: pkg.julialang.org and the package servers it redirects to</li>
+          <li>Go: proxy.golang.org, sum.golang.org and storage.googleapis.com, which receive the module paths your go.mod needs, private ones included</li>
+          <li>Rust: crates.io, index.crates.io and static.crates.io</li>
+          <li>Swift, C and C++: codeload.github.com</li>
         </ul>
-        <p>Like any download, these requests reveal your IP address, the names and versions of the packages involved, and a User-Agent naming the client and its version: Code IDE Studio's package installer, npm with Node.js, RubyGems with Ruby, or Julia's package manager. npm also sends a random identifier for each operation. Julia's package manager also sends the Julia version and system type (macOS on Apple silicon) along with indicators for interactive use and continuous-integration environments. The Julia project states that its package servers keep IP addresses in logs for up to 31 days. Each service handles this information under its own privacy policy. The package installer does not upload your project source files to the developer.</p>
-        <p>Packages are stored in your workspace folder: .codeide (Python, Ruby, Java and Kotlin, R, Dart, Perl and Lua packages), node_modules and package.json, vendor and composer.json, requirements.txt, and Julia's Project.toml and Manifest.toml. Julia's registry and package files, and npm's download cache, are stored in the app's container. Removing a dependency updates that registry's installation or project records. Shared caches and Julia package files can remain on the Mac.</p>
+        <p>Like any download, these requests reveal your IP address, the names and versions of the packages involved, and a User-Agent naming the client and its version: Code IDE Studio's package installer, npm with Node.js, RubyGems with Ruby, the Go command, or Julia's package manager. npm also sends a random identifier for each operation. Julia's package manager also sends the Julia version and system type (macOS on Apple silicon) along with indicators for interactive use and continuous-integration environments. The Julia project states that its package servers keep IP addresses in logs for up to 31 days. Each service handles this information under its own privacy policy. The package installer does not upload your project source files to the developer. The registries and download hosts process the requests.</p>
+        <p>Packages are stored in your workspace folder: .codeide (Python, Ruby, Java and Kotlin, R, Dart, Perl, Lua, Go, Rust, Swift, C and C++ packages), node_modules and package.json, vendor and composer.json, requirements.txt, pylock.toml, go.mod and go.sum, Cargo.toml, and Julia's Project.toml and Manifest.toml. Julia's registry and package files, and npm's download cache, are stored in the app's container. Removing a dependency updates that registry's installation or project records. Shared caches and Julia package files can remain on the Mac.</p>
+      </article>
+      <article class="detail-panel" id="vulnerability-check">
+        <h2>Vulnerability check</h2>
+        <p>Code IDE Studio asks before it first checks your libraries for known vulnerabilities. If you agree, it sends each library's registry, name and version to api.osv.dev, then the IDs of the advisories found. It repeats this automatically, at most about once a day for each library, and when you choose Check for Vulnerabilities. For a scoped npm package, it first asks registry.npmjs.org whether the package is public. These requests reveal your IP address. Answers are kept on your Mac for up to 30 days. Settings &gt; Privacy &amp; Recovery turns the check off.</p>
+      </article>
+      <article class="detail-panel" id="new-versions-of-code-ide">
+        <h2>New versions of Code IDE Studio</h2>
+        <p>Settings &gt; Languages can ask Apple's App Store whether there is a newer version of Code IDE Studio. It asks only when you choose Check for New Version or, if you turn that on, each time you open the page; this is off by default. The request goes to itunes.apple.com and names only Code IDE Studio. Like any request, it reveals your IP address to Apple.</p>
+      </article>
+      <article class="detail-panel" id="apple-intelligence">
+        <h2>Apple Intelligence</h2>
+        <p>Apple Intelligence features use Apple's model on your Mac. Code IDE Studio doesn't send your code, questions or images anywhere, and it doesn't save images you add to a chat.</p>
       </article>
       <article class="detail-panel" id="optional-system-features">
         <h2>Optional system features</h2>
-        <p>Spotlight indexing is off by default. You can enable local indexing of file names and, separately, source text in Settings; turning indexing off asks macOS to remove Code IDE Studio's entries. Run-completion notifications are optional and can be turned off in the app or in macOS notification settings.</p>
+        <p>Spotlight indexing is off by default. You may enable local indexing of filenames and, separately, source text in Settings. Disabling indexing requests removal of Code IDE Studio's entries from Spotlight. When you choose or search for a file in Shortcuts' Open File action, Shortcuts receives the names and paths of files in your open workspaces and the workspaces' names; your shortcut keeps those of the file you choose. Shortcuts may sync your shortcuts through your iCloud account. Run-completion notifications are optional and can be disabled in Settings or macOS notification settings.</p>
+      </article>
+      <article class="detail-panel" id="crash-and-hang-reports">
+        <h2>Crash and hang reports</h2>
+        <p>When Code IDE Studio crashes or stops responding, macOS can give the app a short diagnostic report through MetricKit. Code IDE Studio keeps a summary of each report on your Mac for 14 days: the type of report, the app and macOS versions, the error type, and the names of the program parts involved, with paths in your home folder removed. The summaries are added to Help &gt; Report Issue… only if you check Include crash and hang reports, and they leave your Mac only if you then choose Share or Copy. You can turn this off or delete the summaries in Settings &gt; Privacy &amp; Recovery. Code IDE Studio doesn't send them anywhere.</p>
       </article>
       <article class="detail-panel" id="export-and-sharing">
         <h2>Export and sharing</h2>
