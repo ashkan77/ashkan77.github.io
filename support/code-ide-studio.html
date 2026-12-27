@@ -34,10 +34,10 @@
     <section class="section-shell page-hero reveal-section">
       <p class="eyebrow">Support</p>
       <h1>Code IDE Studio Support</h1>
-      <p class="hero-text">Help with running, debugging and testing programs, packages, files and recovery, the Console, Git, device consoles, permissions, and privacy.</p>
+      <p class="hero-text">Help with running, debugging and testing programs, libraries, files and recovery, the Console, Git, devices, permissions, and privacy.</p>
       <p class="policy-note"><strong>In development.</strong> Code IDE Studio is not yet available on the App Store. This page describes the current build for Apple silicon Macs running macOS 26 or later.</p>
       <dl class="policy-meta">
-        <div><dt>Last updated</dt><dd><time datetime="2026-11-24">November 24, 2026</time></dd></div>
+        <div><dt>Last updated</dt><dd><time datetime="2026-12-27">December 27, 2026</time></dd></div>
         <div><dt>Status</dt><dd>In development</dd></div>
       </dl>
       <div class="actions"><a class="button primary" href="mailto:azanjani@me.com?subject=Code%20IDE%20Studio%20Support">Email support</a><a class="button secondary" href="../privacy/code-ide-studio.html">Privacy Policy</a></div>
@@ -74,12 +74,13 @@
     <section class="section-shell detail-grid reveal-section" aria-label="Support topics">
       <article class="detail-panel" id="running-programs">
         <h2>Running programs</h2>
-        <p>Choose File &gt; New File, pick a language and press Command-R. Python, Node.js, TypeScript, Java, Kotlin, C#, Ruby, PHP, Perl, Bash, Lua, R, Julia and Dart run with included macOS runtimes. C, C++, Go, Rust and Swift compile to WebAssembly and run in the included WASI Console, which is single-threaded and has no host files outside the workspace, network or Apple frameworks. Haskell runs with the included MicroHs. Running code needs no download.</p>
+        <p>Choose File &gt; New File, pick a language and press Command-R. Python, Node.js, TypeScript, Java, Kotlin, C#, Ruby, PHP, Perl, Bash, Lua, R, Julia and Dart run with included macOS runtimes. C, C++, Go, Rust and Swift compile to WebAssembly and run in the included WASI Console, which is single-threaded, has no network or Apple frameworks, and gives a program only the workspace folder and its own home and temporary folders. Haskell runs with the included MicroHs. Running code needs no download.</p>
         <p>The Native macOS option in Run Configuration is for people with their own macOS toolchain. App Sandbox can prevent programs it compiles from starting; the Console explains this and points to the included console. Local web servers and other programs that open a network listener are not supported.</p>
       </article>
       <article class="detail-panel" id="debugging-and-check">
         <h2>Debugging and Check</h2>
-        <p>Product &gt; Debug works for single Python, Node.js, TypeScript, Ruby, Lua, Perl, Bash and R files: breakpoints with conditions, stepping, the call stack, variables and expressions. Product &gt; Check (Command-B) finds syntax and compile errors in single files in all 20 languages without running the program, except that Perl runs BEGIN blocks and use statements while checking. Kotlin scripts and project targets don't offer Check.</p>
+        <p>Product &gt; Debug works for single Python, Node.js, TypeScript, Java, Kotlin, PHP, Julia, Lua, Ruby, Perl, Bash and R files: breakpoints with conditions, stepping, the call stack, variables and expressions. Product &gt; Check (Command-B) finds syntax and compile errors in single files in all 20 languages without running the program, except that Perl runs BEGIN blocks and use statements while checking. Kotlin scripts and project targets don't offer Check.</p>
+        <p>While you type, Swift, C, C++, Rust and TypeScript are checked by their compilers, and Python, JavaScript, Ruby, PHP, Bash, zsh and Lua for syntax. Your code is only checked, never run. Turn this off in Settings &gt; Editor &gt; Typing.</p>
       </article>
       <article class="detail-panel" id="tests">
         <h2>Tests</h2>
@@ -87,12 +88,12 @@
       </article>
       <article class="detail-panel" id="packages">
         <h2>Packages</h2>
-        <p>Product &gt; Packages… adds, updates and removes libraries for Python (PyPI), JavaScript and TypeScript (npm), Ruby (RubyGems), Java and Kotlin (Maven Central), R (CRAN), Dart (pub.dev), PHP (Packagist), Perl (CPAN), Lua (LuaRocks) and Julia (General registry). Julia records dependencies in the project and stores its package files in the app container. The other registries install package files into the workspace.</p>
-        <p>Packages supports a subset of each registry. npm disables install scripts, RubyGems checks for native extensions and plugins before unpacking, and Julia skips build steps and artifact downloads. Lua evaluates each rockspec with an empty global environment and string methods disabled. Maven libraries are installed only together with their published source JARs. Python updates restore the previous version if they are interrupted. Projects managed by Composer, with composer.lock, are left unchanged. C, C++, Swift, Go, Rust, Haskell, C# and Bash have no package registry in Code IDE Studio.</p>
+        <p>File &gt; Add Libraries… (or Product &gt; Packages…) adds libraries for 17 languages: Python (PyPI), JavaScript and TypeScript (npm), Ruby (RubyGems), Java and Kotlin (Maven Central), R (CRAN), Dart (pub.dev), PHP (Packagist), Perl (CPAN), Lua (LuaRocks), Julia (General registry), Go (proxy.golang.org), Rust (crates.io), and C, C++ and Swift from catalogs the app includes. Haskell, C# and Bash have no library support. Installed libraries appear under Libraries in the navigator, where you can read, update and remove them.</p>
+        <p>Each registry is supported in part. Python packages must be pure Python; NumPy and pandas come with the app. npm disables install scripts, RubyGems gems with native extensions or plugins are refused, Julia skips build steps and artifact downloads, and LuaRocks C modules are refused. A Maven library installs only if it and every library it needs publish their source.</p>
       </article>
       <article class="detail-panel" id="files-and-recovery">
         <h2>Files and recovery</h2>
-        <p>Open File edits the original; Import makes a workspace copy. If a save fails, keep the document open and read its error; Save As can keep a separate copy. Compare external changes before replacing either version. Interrupted Replace All operations offer a review and snapshot-copy recovery. Local recovery is not a backup.</p>
+        <p>Open File edits the original; Import makes a workspace copy. A program you open on its own can't use the other files in its folder, because macOS gives the app only the files you open. To run a project, choose File &gt; Open Folder…. If a save fails, keep the document open and read its error; Save As can keep a separate copy. Compare external changes before replacing either version. Interrupted Replace All operations offer a review and snapshot-copy recovery. Local recovery is not a backup.</p>
       </article>
       <article class="detail-panel" id="console">
         <h2>Console</h2>
@@ -104,11 +105,11 @@
       </article>
       <article class="detail-panel" id="devices">
         <h2>Devices</h2>
-        <p>The TCP/TLS console connects to an existing host and port and does not host a service. Serial access depends on the device and its driver. Camera preview starts only after you choose it and grant permission, and it doesn't record or send frames. Firmware flashing and driver installation are not included.</p>
+        <p>Window &gt; Serial Monitor shows what an Arduino, an ESP board or a USB serial adapter sends. It uses the drivers macOS has; the app installs none. The TCP/TLS console connects to an existing host and port and does not host a service. Camera preview starts only after you choose it and grant permission, and it doesn't record or send frames. Firmware flashing and driver installation are not included.</p>
       </article>
       <article class="detail-panel" id="privacy">
         <h2>Privacy</h2>
-        <p>Code IDE Studio has no analytics, advertising, tracking or account, and never uploads your source code automatically. The network is used only for package operations and Git commands you start, and by programs you run. Read the <a href="../privacy/code-ide-studio.html">Code IDE Studio Privacy Policy</a> for the hosts involved and the data each receives.</p>
+        <p>Code IDE Studio has no analytics, advertising, tracking or account, and never uploads your source code automatically. The network is used for searching, adding and checking libraries, for Git commands and device connections you start, for a new-version check you ask for or turn on, and by programs you run. Read the <a href="../privacy/code-ide-studio.html">Code IDE Studio Privacy Policy</a> for the hosts involved and the data each receives.</p>
       </article>
       <article class="detail-panel" id="what-to-include">
         <h2>What to include</h2>
